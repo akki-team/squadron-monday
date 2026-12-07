@@ -1,0 +1,3 @@
+query ($page: Int!) {
+  boards(limit: 200, page: $page, state: active, order_by: used_at) { id name type workspace { name } }
+}

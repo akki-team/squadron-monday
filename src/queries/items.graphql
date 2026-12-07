@@ -1,0 +1,25 @@
+query ($ids: [ID!], $limit: Int!) {
+  boards(ids: $ids) {
+    id
+    name
+    groups { id title color position }
+    columns(types: [status, people]) { id title type settings }
+    items_page(limit: $limit, query_params: { order_by: [{ column_id: "__last_updated__", direction: desc }] }) {
+      cursor
+      items {
+        id
+        name
+        updated_at
+        group { id }
+        subitems { id }
+        column_values(types: [status, people]) {
+          id
+          type
+          text
+          ... on StatusValue { index label label_style { color } }
+          ... on PeopleValue { persons_and_teams { id kind } }
+        }
+      }
+    }
+  }
+}

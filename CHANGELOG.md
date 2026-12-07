@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0 · 2026-12-07
+
+- First version: the items of the monday boards linked to a project next to its agents, as a list or a Kanban by status or by group
+- An item shows its columns, description, subitems, linked items, files and updates, and goes to an agent, a new agent or an instruction written by Haiku
+- A monday page in the header's Extensions menu lists your monday notifications, and the panel's For you tab those of the project
+- Agents get `monday_item`, `monday_file`, `monday_boards` and `monday_search`
+- Several monday accounts at once, each showing its organisation and user

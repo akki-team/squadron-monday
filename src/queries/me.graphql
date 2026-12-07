@@ -1,0 +1,1 @@
+query { me { id name email account { name slug } } }

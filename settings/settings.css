@@ -1,0 +1,405 @@
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text);
+  font: 400 13.5px/1.5 var(--sans);
+}
+
+h4 {
+  margin: 4px 2px 8px;
+  color: var(--text-dim);
+  font: 700 11px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h4 + .box {
+  margin-bottom: 6px;
+}
+
+.box {
+  border-radius: 6px;
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.hint {
+  margin: 8px 2px 18px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.sw {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-3);
+  cursor: pointer;
+}
+
+.sw::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: transform 0.15s;
+}
+
+.sw:checked {
+  background: var(--accent);
+}
+
+.sw:checked::before {
+  transform: translateX(14px);
+  background: var(--ink);
+}
+
+.chk {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--border-focus);
+  appearance: none;
+  cursor: pointer;
+}
+
+.chk:checked {
+  background: var(--text);
+  box-shadow: none;
+}
+
+.chk:checked::after {
+  content: '';
+  position: absolute;
+  top: 1.5px;
+  left: 4.5px;
+  width: 3px;
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.site {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.site + .site,
+.proj + .proj {
+  border-top: 1px solid var(--border);
+}
+
+.site strong {
+  flex: 1;
+  color: var(--text-strong);
+  font: 600 13px var(--mono);
+}
+
+.ph {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ph:hover {
+  background: var(--surface-2);
+}
+
+.ph .what {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ph strong {
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ph small {
+  color: var(--text-dim);
+  font: 500 11.5px var(--mono);
+}
+
+.ph .state {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.ph .state.changed {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.ph .chev {
+  color: var(--text-dim);
+  transition: transform 0.15s;
+}
+
+.proj.open .chev {
+  transform: rotate(90deg);
+}
+
+.ov {
+  display: none;
+  margin: 0 14px 12px;
+  border-radius: 6px;
+  background: var(--bg-main);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.proj.open .ov {
+  display: block;
+}
+
+.ovh,
+.ovr {
+  display: grid;
+  grid-template-columns: 1fr 76px 150px;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.ovh {
+  height: 30px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  font: 700 10.5px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ovh span:nth-child(2),
+.ovr .cell {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.ovr {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.ovr + .ovr {
+  border-top: 1px solid var(--border);
+}
+
+.ovr .lbl {
+  color: var(--text-muted);
+}
+
+.ovr.set .lbl {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.ovr .val {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ovr .val small {
+  color: var(--text-dim);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.ovr.set .val small {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.ovr:not(.set) .sw {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--border-focus);
+}
+
+.ovr:not(.set) .sw::before {
+  background: var(--text-dim);
+}
+
+.ovr:not(.set) .sw:checked {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.ovr:not(.set) .sw:checked::before {
+  background: var(--accent);
+}
+
+.empty {
+  margin: 0;
+  padding: 14px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 10px;
+}
+
+.row .ph {
+  flex: 1;
+  min-width: 0;
+}
+
+div.ph {
+  cursor: default;
+}
+
+.proj.loose strong {
+  color: var(--text-muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  vertical-align: 1px;
+}
+
+button.ghost {
+  background: none;
+  color: var(--text-muted);
+}
+
+button.ghost:hover {
+  background: var(--surface-2);
+  color: var(--text-strong);
+}
+
+.inner {
+  margin: 0 14px 12px;
+}
+
+.inner .filter {
+  width: 100%;
+  height: 30px;
+  box-sizing: border-box;
+  margin-top: 4px;
+}
+
+.inner h5 {
+  margin: 14px 2px 6px;
+  color: var(--text-dim);
+  font: 700 11px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.opts {
+  max-height: 320px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--bg-main);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.opts .site .what {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.opts .site strong {
+  font: 600 13px var(--sans);
+}
+
+.opts .site small {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.opts code {
+  font: 11.5px var(--mono);
+}
+
+.inner .end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bad {
+  margin: 10px 2px 0;
+  color: var(--err-text);
+  font-size: 12.5px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: 12px 0;
+}
+
+.spinner {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(97, 97, 255, 0.22);
+  border-top-color: #8f8fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.proj.loose .ph small {
+  font-family: var(--sans);
+}
+
+.site.hid {
+  cursor: default;
+}
+
+.site.hid strong {
+  font-family: var(--sans);
+}

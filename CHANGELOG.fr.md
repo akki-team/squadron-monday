@@ -1,0 +1,9 @@
+# Journal des modifications
+
+## 0.1.0 · 2026-12-07
+
+- Première version : les éléments des tableaux monday liés à un projet à côté de ses agents, en liste ou en Kanban par statut ou par groupe
+- Un élément montre ses colonnes, sa description, ses sous-éléments, ses éléments liés, ses fichiers et ses updates, et part vers un agent, un nouvel agent ou une consigne écrite par Haiku
+- Une page monday dans le menu Extensions de l’en-tête liste vos notifications monday, et l’onglet Pour vous du panneau celles du projet
+- Les agents reçoivent `monday_item`, `monday_file`, `monday_boards` et `monday_search`
+- Plusieurs comptes monday à la fois, chacun avec son organisation et son utilisateur
