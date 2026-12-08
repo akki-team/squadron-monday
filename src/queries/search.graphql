@@ -1,0 +1,3 @@
+query ($query: String!, $boards: [ID!]) {
+  search { items(query: $query, limit: 20, board_ids: $boards) { results { id indexed_data { name board_id } live_data { id name board { name } group { title } column_values(types: [status, people]) { type text } } } } }
+}

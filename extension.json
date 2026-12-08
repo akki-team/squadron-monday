@@ -1,0 +1,132 @@
+{
+  "id": "monday",
+  "version": "0.1.0",
+  "api": 1,
+  "squadron": ">=0.75.0",
+  "name": { "en": "monday.com", "fr": "monday.com" },
+  "description": {
+    "en": "The items of your monday.com boards next to your agents, and your monday notifications: read an item, send it to an agent or turn it into an instruction",
+    "fr": "Les éléments de vos tableaux monday.com à côté de vos agents, et vos notifications monday : lire un élément, l’envoyer à un agent ou en faire une consigne"
+  },
+  "category": "tools",
+  "logo": "logo.svg",
+  "wasm": "target/wasm32-wasip2/release/monday.wasm",
+  "permissions": {
+    "exec": ["claude", "git"],
+    "network": ["api.monday.com", "files-monday-com.s3.amazonaws.com", "prod-euc1-files-monday-com.s3.eu-central-1.amazonaws.com"],
+    "agents": ["read", "activity", "show"]
+  },
+  "contributes": {
+    "accounts": {
+      "label": { "en": "monday accounts", "fr": "Comptes monday" },
+      "check": true,
+      "fields": [
+        {
+          "id": "org",
+          "label": { "en": "Organisation", "fr": "Organisation" },
+          "hint": { "en": "Its address, like acme.monday.com: paste any monday link", "fr": "Son adresse, comme acme.monday.com : collez n’importe quel lien monday" }
+        },
+        { "id": "email", "label": { "en": "Email", "fr": "E-mail" } },
+        {
+          "id": "token",
+          "label": { "en": "Personal API token", "fr": "Jeton d’API personnel" },
+          "kind": "secret",
+          "hint": { "en": "In monday: your avatar › Developers › My access tokens", "fr": "Dans monday : votre avatar › Developers › My access tokens" }
+        }
+      ]
+    },
+    "panels": [
+      { "id": "main", "title": { "en": "monday.com", "fr": "monday.com" }, "page": "panel/index.html" },
+      { "id": "inbox", "title": { "en": "monday.com", "fr": "monday.com" }, "page": "panel/inbox.html" }
+    ],
+    "items": [
+      {
+        "slot": "agent.tools",
+        "id": "boards",
+        "label": { "en": "monday", "fr": "monday" },
+        "hint": { "en": "The monday boards of this project", "fr": "Les tableaux monday de ce projet" },
+        "icon": "logo",
+        "action": { "panel.open": "main" }
+      },
+      {
+        "slot": "header.pages",
+        "id": "inbox",
+        "label": { "en": "monday", "fr": "monday" },
+        "hint": { "en": "Your monday notifications", "fr": "Vos notifications monday" },
+        "icon": "logo",
+        "action": { "panel.open": "inbox" }
+      }
+    ],
+    "tools": [
+      {
+        "name": "item",
+        "description": "Reads a monday.com item: its columns, description, subitems, linked items, files and updates with their replies, as markdown.",
+        "input": {
+          "type": "object",
+          "properties": { "item": { "type": "string", "description": "The item id, like 1234567890, or its monday link." } },
+          "required": ["item"]
+        }
+      },
+      {
+        "name": "file",
+        "description": "Downloads a file of a monday.com item (screenshot, PDF, document) and gives its local path. Images and PDFs come attached to the result. The file ids are in the Files list of the item tool.",
+        "input": {
+          "type": "object",
+          "properties": {
+            "item": { "type": "string", "description": "The item id, like 1234567890, or its monday link." },
+            "id": { "type": "string", "description": "The file id, like 987654321." }
+          },
+          "required": ["item", "id"]
+        }
+      },
+      { "name": "boards", "description": "Lists the items of the monday.com boards linked to this Squadron project, with their status, group and people." },
+      {
+        "name": "search",
+        "description": "Searches monday.com items by words in every monday account, the accounts linked to this project first, up to 20 items per account.",
+        "input": {
+          "type": "object",
+          "properties": { "query": { "type": "string", "description": "The words to search for, like checkout 3-D Secure." } },
+          "required": ["query"]
+        }
+      }
+    ],
+    "settings": {
+      "options": [
+        { "id": "assigned", "label": { "en": "Assigned to me", "fr": "Assigné à moi" }, "hint": { "en": "Someone adds you to an item", "fr": "Quelqu’un vous ajoute à un élément" }, "kind": "toggle", "default": true },
+        { "id": "comments", "label": { "en": "Updates", "fr": "Updates" }, "hint": { "en": "Updates and replies monday tells you about", "fr": "Les updates et réponses que monday vous signale" }, "kind": "toggle", "default": true },
+        { "id": "mentions", "label": { "en": "Mentions", "fr": "Mentions" }, "hint": { "en": "Someone mentions you in an update", "fr": "Quelqu’un vous mentionne dans une update" }, "kind": "toggle", "default": true },
+        { "id": "status", "label": { "en": "Status changes", "fr": "Changements de statut" }, "kind": "toggle", "default": true },
+        { "id": "others", "label": { "en": "Other notifications", "fr": "Autres notifications" }, "hint": { "en": "Everything else in your monday inbox", "fr": "Tout le reste de votre boîte monday" }, "kind": "toggle", "default": true },
+        {
+          "id": "overview",
+          "label": { "en": "Show in the Overview", "fr": "Afficher dans la vue d’ensemble" },
+          "hint": { "en": "A row at the top of the Overview, and a count on its tab and on the project’s tab", "fr": "Une ligne en haut de la vue d’ensemble, et un compteur sur son onglet et sur celui du projet" },
+          "kind": "toggle",
+          "default": true
+        },
+        { "id": "notify", "label": { "en": "System notification", "fr": "Notification système" }, "hint": { "en": "For mentions and assignments", "fr": "Pour les mentions et les assignations" }, "kind": "toggle", "default": true },
+        {
+          "id": "goal",
+          "label": { "en": "Done when by Haiku", "fr": "Critère de fin par Haiku" },
+          "hint": { "en": "Haiku also writes how to check the work is finished, in the New agent window and in Turn into an instruction", "fr": "Haiku écrit aussi comment vérifier que le travail est fini, dans la fenêtre Nouvel agent et dans En faire une consigne" },
+          "kind": "toggle",
+          "default": true
+        },
+        {
+          "id": "every",
+          "label": { "en": "Check monday every", "fr": "Consulter monday toutes les" },
+          "kind": "select",
+          "default": "2",
+          "choices": [
+            { "value": "1", "label": { "en": "1 minute", "fr": "1 minute" } },
+            { "value": "2", "label": { "en": "2 minutes", "fr": "2 minutes" } },
+            { "value": "5", "label": { "en": "5 minutes", "fr": "5 minutes" } },
+            { "value": "15", "label": { "en": "15 minutes", "fr": "15 minutes" } }
+          ]
+        }
+      ],
+      "page": "settings/index.html",
+      "title": { "en": "Projects and accounts", "fr": "Projets et comptes" }
+    }
+  }
+}

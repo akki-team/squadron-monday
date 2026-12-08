@@ -1,0 +1,40 @@
+query ($ids: [ID!]) {
+  items(ids: $ids) {
+    id
+    name
+    url
+    state
+    created_at
+    updated_at
+    creator { name }
+    board { id name columns(types: [status]) { id } }
+    group { title color }
+    parent_item { id name }
+    column_values {
+      id
+      type
+      text
+      column { title }
+      ... on StatusValue { label label_style { color } }
+      ... on PeopleValue { persons_and_teams { id kind } }
+      ... on BoardRelationValue { linked_items { id name board { name } } }
+      ... on DependencyValue { linked_items { id name board { name } } }
+      ... on MirrorValue { display_value }
+    }
+    subitems {
+      id
+      name
+      column_values(types: [status]) { ... on StatusValue { label label_style { color } } }
+    }
+    assets { id name file_extension file_size url_thumbnail }
+    description { blocks(limit: 200) { type content } }
+    updates(limit: 100) {
+      id
+      text_body
+      created_at
+      creator { name }
+      assets { id name }
+      replies { id text_body created_at creator { name } }
+    }
+  }
+}

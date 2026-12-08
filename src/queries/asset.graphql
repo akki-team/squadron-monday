@@ -1,0 +1,1 @@
+query ($ids: [ID!]!) { assets(ids: $ids) { id name file_extension public_url url_thumbnail } }

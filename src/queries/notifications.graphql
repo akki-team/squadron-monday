@@ -1,0 +1,14 @@
+query ($since: ISO8601DateTime, $limit: Int!, $cursor: ID) {
+  notifications(since: $since, limit: $limit, cursor: $cursor) {
+    id
+    created_at
+    title
+    text
+    read
+    kind_name
+    creators { id name }
+    item { id name }
+    board { id name }
+    update { id text_body }
+  }
+}
