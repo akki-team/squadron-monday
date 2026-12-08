@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 0.2.0 · 2026-12-08
+
+- Où monday s’affiche (vue d’ensemble, onglets, boutons, notifications système) se choisit dans Réglages › Extensions › monday.com › Où elle s’affiche : les options Afficher dans la vue d’ensemble et Notification système disparaissent, et un « désactivé » choisi avant n’est pas repris
+- Un projet lié peut toujours garder ses notifications hors de la vue d’ensemble ou des notifications système
+- Le bouton monday d’un projet compte les notifications non lues de ses tableaux
+- Nécessite Squadron 0.84.0
+
 ## 0.1.2 · 2026-12-08
 
 - La page monday et l’onglet Pour vous reçoivent vos notifications : monday refusait la date à partir de laquelle Squadron les demandait

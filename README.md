@@ -24,10 +24,11 @@ Squadron reads your monday notifications every 2 minutes. The first read takes t
 - **monday** in the header's Extensions menu opens a page with the notifications of every account, by day, each with its board, its organisation and the Squadron project linked to the board. **Last 14 days** shows them all, and **Projects** links each Squadron project to its boards;
 - the **For you** tab of the panel shows those of the project's boards;
 - opening a notification shows its item, from which **New agent** starts an agent in the Squadron project linked to its board;
-- with **Show in the Overview**, the unread count gets a row at the top of the Overview and counts on its tab, and on the project's tab when they all belong to one project;
+- the unread count gets a row at the top of the Overview and counts on its tab, and on the project's tab when they all belong to one project;
+- the monday button of a project counts the unread notifications of its boards;
 - a system notification tells you about mentions and assignments.
 
-In Settings › Extensions › monday.com, the options choose which notifications to follow, the Overview, the system notification and how often to check. Under them, each linked Squadron project can override any option, each account can be left out, and **monday hidden in** lists the projects without the button.
+In Settings › Extensions › monday.com, **Where it shows** switches the Overview, the tabs, the buttons and the system notifications for every project, and the options choose which notifications to follow and how often to check. Under them, each linked Squadron project can override any option or keep its notifications out of the Overview and the system notifications, each account can be left out, and **monday hidden in** lists the projects without the button.
 
 Agents get four tools:
 

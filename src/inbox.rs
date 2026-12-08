@@ -6,6 +6,7 @@ use squadron_extension_api::{Account, host};
 
 pub const PAGE: &str = "inbox";
 pub const SET: [&str; 7] = ["assigned", "comments", "mentions", "status", "others", "overview", "notify"];
+const PLACES: [&str; 2] = ["overview", "notify"];
 const NOTIFICATIONS: &str = include_str!("queries/notifications.graphql");
 
 fn load<T: serde::de::DeserializeOwned + Default>(key: &str) -> T {
@@ -39,13 +40,23 @@ pub fn link(folder: &str, on: bool) {
 }
 
 pub fn overrides() -> Overrides {
-    load("overrides")
+    let mut all: Overrides = load("overrides");
+    for one in all.values_mut() {
+        one.retain(|k, v| !*v || !PLACES.contains(&k.as_str()));
+    }
+    all.retain(|_, o| !o.is_empty());
+    all
+}
+
+fn shows(ov: &Overrides, folder: Option<&str>, place: &str) -> bool {
+    events::resolve(&Value::Null, ov, folder, place)
 }
 
 pub fn set_override(folder: &str, option: &str, value: Option<bool>) {
     if !SET.contains(&option) {
         return;
     }
+    let value = value.filter(|v| !*v || !PLACES.contains(&option));
     let mut all = overrides();
     let one = all.entry(folder.to_string()).or_default();
     match value {
@@ -123,15 +134,15 @@ pub fn poll() -> Vec<String> {
         }
     }
     keep(&list);
-    notify(&fresh, &opts, &ov);
+    notify(&fresh, &ov);
     errors
 }
 
-fn notify(fresh: &[Event], opts: &Value, ov: &Overrides) {
+fn notify(fresh: &[Event], ov: &Overrides) {
     let loud: Vec<&Event> = fresh
         .iter()
         .filter(|e| matches!(e.kind.as_str(), "mention" | "assigned"))
-        .filter(|e| events::resolve(opts, ov, folder_of(&e.account, &e.board).as_deref(), "notify"))
+        .filter(|e| shows(ov, folder_of(&e.account, &e.board).as_deref(), "notify"))
         .collect();
     if loud.len() >= 3 {
         host::notify("monday", &format!("{} new for you: {}", loud.len(), events::tally(&loud)));
@@ -168,14 +179,16 @@ fn waited(result: Result<(), String>) {
 }
 
 pub fn publish() {
-    let (opts, ov) = (options(), overrides());
+    let ov = overrides();
     let list = saved();
     let unread: Vec<&Event> = list.iter().filter(|e| e.unread).collect();
-    let shown: Vec<(&Event, Option<String>)> = unread
-        .iter()
-        .map(|e| (*e, folder_of(&e.account, &e.board)))
-        .filter(|(_, f)| events::resolve(&opts, &ov, f.as_deref(), "overview"))
-        .collect();
+    let placed: Vec<(&Event, Option<String>)> = unread.iter().map(|e| (*e, folder_of(&e.account, &e.board))).collect();
+    for p in crate::links() {
+        let f = text(&p["folder"]);
+        let n = placed.iter().filter(|(_, g)| g.as_deref() == Some(f.as_str())).count();
+        host::set_project_badge("boards", &f, (n > 0).then(|| n.to_string()).as_deref());
+    }
+    let shown: Vec<(&Event, Option<String>)> = placed.into_iter().filter(|(_, f)| shows(&ov, f.as_deref(), "overview")).collect();
     if shown.is_empty() {
         waited(host::set_waiting(PAGE, 0, None, None));
         host::set_badge(PAGE, (!unread.is_empty()).then(|| unread.len().to_string()).as_deref());
@@ -223,6 +236,19 @@ pub fn settings() -> Value {
 
 #[cfg(test)]
 mod tests {
+    use crate::events::Overrides;
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn places_follow_squadron_unless_a_project_turns_them_off() {
+        let mut ov = Overrides::new();
+        ov.insert("/web".into(), BTreeMap::from([("overview".to_string(), false)]));
+        assert!(!super::shows(&ov, Some("/web"), "overview"));
+        assert!(super::shows(&ov, Some("/web"), "notify"));
+        assert!(super::shows(&ov, Some("/pay"), "overview"));
+        assert!(super::shows(&ov, None, "notify"));
+    }
+
     #[test]
     fn since_is_written_as_monday_wants() {
         assert_eq!(super::iso(1_796_115_600_000 + 5 * 3_600_000 + 7 * 60_000 + 30_000), "2026-12-01T14:07:00Z");
