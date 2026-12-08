@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 · 2026-12-07
+## 0.1.0 · 2026-12-08
 
 - First version: the items of the monday boards linked to a project next to its agents, as a list or a Kanban by status or by group
 - An item shows its columns, description, subitems, linked items, files and updates, and goes to an agent, a new agent or an instruction written by Haiku

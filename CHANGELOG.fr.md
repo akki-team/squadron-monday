@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## 0.1.0 · 2026-12-07
+## 0.1.0 · 2026-12-08
 
 - Première version : les éléments des tableaux monday liés à un projet à côté de ses agents, en liste ou en Kanban par statut ou par groupe
 - Un élément montre ses colonnes, sa description, ses sous-éléments, ses éléments liés, ses fichiers et ses updates, et part vers un agent, un nouvel agent ou une consigne écrite par Haiku
