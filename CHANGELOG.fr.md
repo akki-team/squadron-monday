@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 0.1.2 · 2026-12-08
+
+- La page monday et l’onglet Pour vous reçoivent vos notifications : monday refusait la date à partir de laquelle Squadron les demandait
+
 ## 0.1.1 · 2026-12-08
 
 - Les tableaux se chargent de nouveau : monday les refusait sur les comptes au budget de 1 000 000 de points par minute
