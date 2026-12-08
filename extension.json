@@ -1,6 +1,6 @@
 {
   "id": "monday",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "api": 1,
   "squadron": ">=0.84.0",
   "name": { "en": "monday.com", "fr": "monday.com" },
@@ -46,6 +46,7 @@
         "label": { "en": "monday", "fr": "monday" },
         "hint": { "en": "The monday boards of this project", "fr": "Les tableaux monday de ce projet" },
         "icon": "logo",
+        "projects": "opt-in",
         "action": { "panel.open": "main" }
       },
       {
