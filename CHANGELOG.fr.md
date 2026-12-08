@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 0.4.0 · 2026-12-08
+
+- Les réglages lient projets et tableaux comme Jira : une seule recherche trouve un tableau ou un projet Squadron, un tableau s’affiche dans plusieurs projets ou tout un groupe d’un coup, et vous retirez un tableau d’un projet depuis sa puce
+- Les tableaux de la page de réglages se chargent de nouveau
+
 ## 0.3.0 · 2026-12-08
 
 - Le bouton monday n’apparaît que dans les projets liés à des tableaux monday, nouveaux projets compris, sans rien masquer à la main

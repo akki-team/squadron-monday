@@ -6,7 +6,7 @@ A [Squadron](https://github.com/akki-team/squadron) extension that shows the ite
 
 1. In monday, open your avatar › Developers › My access tokens and copy your personal API token.
 2. In Settings › Extensions › monday.com, add an account: the organisation (`acme.monday.com`, or any monday link of it), your email and the token. **Test the connection** checks that the token belongs to this organisation and this email, and the list shows who each account is. Add one account per token: several organisations, or several users of one organisation, work side by side.
-3. In Settings › Extensions › monday.com, link a Squadron project to its boards: boards whose item ids appear in its commits and branches come first. The **monday** button then shows in that project's tools, and only there: remove its last board to take the button away.
+3. In Settings › Extensions › monday.com, search a board or a Squadron project: add boards to a project, or show a board in several projects or a whole group at once. Boards whose item ids appear in a project's commits and branches come first. The **monday** button then shows in that project's tools, and only there: remove its last board to take the button away.
 
 The panel lists the items of the linked boards, grouped by status, with a search and a **Mine** filter. **Kanban** shows them in columns, by **Status** (the labels of each board's first status column) or by **Group**, with filters by board, status, group and people that fold away: open the panel in full screen for it. Drag a column header to move it; **monday order** puts them back. The 500 most recently updated items of each board are listed.
 
@@ -28,7 +28,7 @@ Squadron reads your monday notifications every 2 minutes. The first read takes t
 - the monday button of a project counts the unread notifications of its boards;
 - a system notification tells you about mentions and assignments.
 
-In Settings › Extensions › monday.com, **Where it shows** switches the Overview, the tabs, the buttons and the system notifications for every project, and the options choose which notifications to follow and how often to check. Under them, each linked Squadron project can override any option or keep its notifications out of the Overview and the system notifications, each account can be left out, and **monday hidden in** lists the linked projects where you hid the button, with **Show**.
+In Settings › Extensions › monday.com, **Where it shows** switches the Overview, the tabs, the buttons and the system notifications for every project, and the options choose which notifications to follow and how often to check. Under them, each linked Squadron project can override any option or keep its notifications out of the Overview and the system notifications, each account can be left out, and a linked project where you hid the button says so, with **Show**.
 
 Agents get four tools:
 

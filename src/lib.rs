@@ -541,6 +541,14 @@ fn settings_answer(message: &Value) -> Value {
             return boards_answer(&text(&message["account"]), &text(&message["folder"]))
                 .unwrap_or_else(|e| json!({ "type": "error", "for": "boards", "account": message["account"], "message": e }));
         }
+        "mentions" => {
+            let folder = text(&message["folder"]);
+            let mut all = BTreeMap::new();
+            for a in host::accounts() {
+                all.extend(mentions(&a, &folder));
+            }
+            return json!({ "type": "mentions", "folder": folder, "mentions": all });
+        }
         "sources" => {
             if let Err(e) = save_sources(&text(&message["folder"]), &message["sources"]) {
                 return json!({ "type": "error", "for": "sources", "message": e });

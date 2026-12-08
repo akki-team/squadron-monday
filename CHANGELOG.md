@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 · 2026-12-08
+
+- Settings link projects and boards the way Jira does: one search finds a board or a Squadron project, a board shows in several projects or a whole group at once, and a board leaves a project from its chip
+- The boards of the settings page load again
+
 ## 0.3.0 · 2026-12-08
 
 - The monday button shows only in the projects linked to monday boards, new projects included, with nothing to hide by hand
