@@ -42,18 +42,31 @@ pub fn slug_of(typed: &str) -> String {
     host.strip_suffix(".monday.com").unwrap_or(host).to_string()
 }
 
-pub fn monday_error(status: u16, body: &str) -> String {
+pub fn monday_error(status: u16, body: &str, retry_after: Option<&str>) -> String {
     let parsed: Value = serde_json::from_str(body).unwrap_or_default();
-    let said = parsed["errors"]
-        .as_array()
-        .and_then(|e| e.iter().find_map(|e| e["message"].as_str()))
-        .or_else(|| parsed["error_message"].as_str())
-        .map(str::to_string);
-    match (status, said) {
-        (401, _) => "monday refused this API token.".into(),
-        (_, Some(m)) => format!("monday: {m}"),
-        (200..=299, None) => "monday answered without data.".into(),
-        (s, None) => format!("monday answered {s}."),
+    let first = &parsed["errors"][0];
+    let ext = &first["extensions"];
+    let code = [&ext["code"], &parsed["error_code"]].into_iter().find_map(Value::as_str).unwrap_or_default();
+    let said = [&first["message"], &parsed["error_message"]].into_iter().find_map(Value::as_str);
+    let wait = [&ext["retry_in_seconds"], &ext["error_data"]["retry_in_seconds"], &parsed["retry_in_seconds"]]
+        .into_iter()
+        .find_map(Value::as_u64)
+        .map(|s| s.to_string())
+        .or_else(|| retry_after.map(str::to_string));
+    let raw = body.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(200).collect::<String>();
+    let what = match (said, code, raw.as_str()) {
+        (Some(m), "", _) => m.to_string(),
+        (Some(m), c, _) => format!("{m} ({c})"),
+        (None, "", "") => format!("answered {status}"),
+        (None, "", r) => format!("answered {status}: {r}"),
+        (None, c, _) => c.to_string(),
+    };
+    match (status, code, wait) {
+        (401, _, _) => "monday refused this API token.".into(),
+        (_, "DAILY_LIMIT_EXCEEDED", _) => "monday: this account used up its API calls for today; they come back at midnight UTC.".into(),
+        (_, _, Some(w)) => format!("monday: {what}. Try again in {w} s."),
+        (200..=299, "", None) if said.is_none() => "monday answered without data.".into(),
+        _ => format!("monday: {what}."),
     }
 }
 
@@ -792,9 +805,16 @@ mod tests {
 
     #[test]
     fn errors_say_what_monday_said() {
-        assert_eq!(monday_error(401, ""), "monday refused this API token.");
-        assert_eq!(monday_error(200, r#"{"errors":[{"message":"Complexity budget exhausted"}]}"#), "monday: Complexity budget exhausted");
-        assert_eq!(monday_error(500, "oops"), "monday answered 500.");
+        assert_eq!(monday_error(401, "", None), "monday refused this API token.");
+        assert_eq!(monday_error(200, r#"{"errors":[{"message":"Complexity budget exhausted"}]}"#, None), "monday: Complexity budget exhausted.");
+        assert_eq!(
+            monday_error(429, r#"{"errors":[{"message":"Complexity budget exhausted","extensions":{"code":"COMPLEXITY_BUDGET_EXHAUSTED","retry_in_seconds":23}}]}"#, None),
+            "monday: Complexity budget exhausted (COMPLEXITY_BUDGET_EXHAUSTED). Try again in 23 s."
+        );
+        assert_eq!(monday_error(429, r#"{"errors":[{"message":"x","extensions":{"code":"DAILY_LIMIT_EXCEEDED"}}]}"#, None), "monday: this account used up its API calls for today; they come back at midnight UTC.");
+        assert_eq!(monday_error(429, "", Some("40")), "monday: answered 429. Try again in 40 s.");
+        assert_eq!(monday_error(500, "oops\n here", None), "monday: answered 500: oops here.");
+        assert_eq!(monday_error(200, "{}", None), "monday answered without data.");
     }
 
     #[test]
