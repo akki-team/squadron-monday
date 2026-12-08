@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 · 2026-12-08
+
+- The boards load again: monday refused them on accounts with a 1,000,000-point minute budget
+- A monday error now says what monday answered and how long to wait before trying again
+
 ## 0.1.0 · 2026-12-08
 
 - First version: the items of the monday boards linked to a project next to its agents, as a list or a Kanban by status or by group

@@ -45,6 +45,9 @@ pub fn slug_of(typed: &str) -> String {
 pub fn monday_error(status: u16, body: &str, retry_after: Option<&str>) -> String {
     let parsed: Value = serde_json::from_str(body).unwrap_or_default();
     let first = &parsed["errors"][0];
+    if let (Value::Null, Some(squadron)) = (first, parsed["message"].as_str()) {
+        return format!("monday: {squadron}");
+    }
     let ext = &first["extensions"];
     let code = [&ext["code"], &parsed["error_code"]].into_iter().find_map(Value::as_str).unwrap_or_default();
     let said = [&first["message"], &parsed["error_message"]].into_iter().find_map(Value::as_str);
@@ -233,7 +236,7 @@ pub fn boards(data: &Value, account: &str, me: &str, out: &mut Boards) {
                 color,
                 people,
                 mine,
-                subitems: i["subitems"].as_array().map_or(0, Vec::len),
+                subitems: values.iter().filter_map(|cv| cv["subitems_ids"].as_array()).map(Vec::len).sum(),
                 updated: millis(&text(&i["updated_at"])).unwrap_or(0),
             });
         }
@@ -813,6 +816,7 @@ mod tests {
         );
         assert_eq!(monday_error(429, r#"{"errors":[{"message":"x","extensions":{"code":"DAILY_LIMIT_EXCEEDED"}}]}"#, None), "monday: this account used up its API calls for today; they come back at midnight UTC.");
         assert_eq!(monday_error(429, "", Some("40")), "monday: answered 429. Try again in 40 s.");
+        assert_eq!(monday_error(429, r#"{"message":"Rate limit exceeded: Squadron waits 37 s before asking again."}"#, Some("37")), "monday: Rate limit exceeded: Squadron waits 37 s before asking again.");
         assert_eq!(monday_error(500, "oops\n here", None), "monday: answered 500: oops here.");
         assert_eq!(monday_error(200, "{}", None), "monday answered without data.");
     }
@@ -837,13 +841,14 @@ mod tests {
             "groups": [{ "id": "g2", "title": "Next week", "color": "#a25ddc", "position": "200" }, { "id": "g1", "title": "This week", "color": "#579bfc", "position": "100" }],
             "columns": [{ "id": "people", "title": "Owner", "type": "people", "settings": "{}" }, { "id": "status", "title": "Status", "type": "status", "settings": { "labels": [{ "id": 0, "label": "Working on it", "color": "#fdab3d" }, { "id": 1, "label": "Done", "color": "#00c875" }] } }, { "id": "prio", "title": "Priority", "type": "status", "settings": {} }],
             "items_page": { "cursor": null, "items": [
-                { "id": "11", "name": "Inbox page", "updated_at": "2026-12-07T10:00:00Z", "group": { "id": "g1" }, "subitems": [{ "id": "a" }, { "id": "b" }],
+                { "id": "11", "name": "Inbox page", "updated_at": "2026-12-07T10:00:00Z", "group": { "id": "g1" },
                   "column_values": [
                     { "id": "status", "type": "status", "text": "Working on it", "label": "Working on it", "label_style": { "color": "#fdab3d" } },
                     { "id": "prio", "type": "status", "text": "High", "label": "High", "label_style": { "color": "#e2445c" } },
-                    { "id": "people", "type": "people", "text": "Quentin Briais, Léa Martin", "persons_and_teams": [{ "id": "7", "kind": "person" }, { "id": "8", "kind": "person" }] }
+                    { "id": "people", "type": "people", "text": "Quentin Briais, Léa Martin", "persons_and_teams": [{ "id": "7", "kind": "person" }, { "id": "8", "kind": "person" }] },
+                    { "id": "subitems", "type": "subtasks", "text": "a, b", "subitems_ids": ["a", "b"] }
                   ] },
-                { "id": "12", "name": "Labels", "updated_at": "2026-12-06T10:00:00Z", "group": { "id": "g2" }, "subitems": null,
+                { "id": "12", "name": "Labels", "updated_at": "2026-12-06T10:00:00Z", "group": { "id": "g2" },
                   "column_values": [{ "id": "status", "type": "status", "text": "Review", "label": "Review", "label_style": { "color": "#a25ddc" } }, { "id": "people", "type": "people", "text": "", "persons_and_teams": [] }] }
             ] }
         }]})

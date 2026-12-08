@@ -11,13 +11,13 @@ query ($ids: [ID!], $limit: Int!) {
         name
         updated_at
         group { id }
-        subitems { id }
-        column_values(types: [status, people]) {
+        column_values(types: [status, people, subtasks]) {
           id
           type
           text
           ... on StatusValue { index label label_style { color } }
           ... on PeopleValue { persons_and_teams { id kind } }
+          ... on SubtasksValue { subitems_ids }
         }
       }
     }
