@@ -56,7 +56,8 @@ fn data_of(answer: Result<squadron_extension_api::Response, String>) -> Result<V
     let answer = answer?;
     let body: Value = serde_json::from_str(&answer.body).unwrap_or_default();
     if !(200..300).contains(&answer.status) || body["data"].is_null() || body["errors"].is_array() && body["data"].as_object().is_none_or(|d| d.values().all(Value::is_null)) {
-        return Err(monday::monday_error(answer.status, &answer.body));
+        let retry = answer.headers.iter().find(|(k, _)| k.eq_ignore_ascii_case("retry-after")).map(|(_, v)| v.as_str());
+        return Err(monday::monday_error(answer.status, &answer.body, retry));
     }
     Ok(body["data"].clone())
 }

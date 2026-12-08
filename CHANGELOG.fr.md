@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 0.1.1 · 2026-12-08
+
+- Les tableaux se chargent de nouveau : monday les refusait sur les comptes au budget de 1 000 000 de points par minute
+- Une erreur monday dit maintenant ce que monday a répondu et combien de temps attendre avant de réessayer
+
 ## 0.1.0 · 2026-12-08
 
 - Première version : les éléments des tableaux monday liés à un projet à côté de ses agents, en liste ou en Kanban par statut ou par groupe
