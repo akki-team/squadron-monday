@@ -82,7 +82,7 @@ pub fn folder_of(account: &str, board: &str) -> Option<String> {
 
 fn iso(ms: u64) -> String {
     let rest = ms % 86_400_000 / 60_000;
-    format!("{}T{:02}:{:02}", day(ms), rest / 60, rest % 60)
+    format!("{}T{:02}:{:02}:00Z", day(ms), rest / 60, rest % 60)
 }
 
 fn check(account: &Account, opts: &Value, ov: &Overrides) -> Result<(Vec<Event>, bool), String> {
@@ -225,6 +225,6 @@ pub fn settings() -> Value {
 mod tests {
     #[test]
     fn since_is_written_as_monday_wants() {
-        assert_eq!(super::iso(1_796_115_600_000 + 5 * 3_600_000 + 7 * 60_000 + 30_000), "2026-12-01T14:07");
+        assert_eq!(super::iso(1_796_115_600_000 + 5 * 3_600_000 + 7 * 60_000 + 30_000), "2026-12-01T14:07:00Z");
     }
 }

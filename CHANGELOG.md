@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 · 2026-12-08
+
+- The monday page and the For you tab receive your notifications: monday refused the date Squadron asked them from
+
 ## 0.1.1 · 2026-12-08
 
 - The boards load again: monday refused them on accounts with a 1,000,000-point minute budget

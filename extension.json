@@ -1,6 +1,6 @@
 {
   "id": "monday",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "api": 1,
   "squadron": ">=0.75.0",
   "name": { "en": "monday.com", "fr": "monday.com" },
