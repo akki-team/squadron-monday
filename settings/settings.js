@@ -10,6 +10,8 @@ const T = fr
       same: 'Comme les options générales',
       changed: (n) => `${n} surcharge${n > 1 ? 's' : ''}`,
       general: (on) => `${on ? 'Activé' : 'Désactivé'} · général`,
+      place: 'Activé · Où elle s’affiche',
+      placeOff: 'Désactivé pour ce projet',
       on: 'Activé',
       off: 'Désactivé',
       noProject: 'Aucun projet Squadron.',
@@ -39,6 +41,8 @@ const T = fr
       same: 'Same as general',
       changed: (n) => `${n} override${n > 1 ? 's' : ''}`,
       general: (on) => `${on ? 'On' : 'Off'} · general`,
+      place: 'On · Where it shows',
+      placeOff: 'Off for this project',
       on: 'On',
       off: 'Off',
       noProject: 'No Squadron project.',
@@ -60,7 +64,8 @@ const T = fr
     }
 
 const IDS = ['assigned', 'comments', 'mentions', 'status', 'others', 'overview', 'notify']
-const DEFAULTS = { assigned: true, comments: true, mentions: true, status: true, others: true, overview: true, notify: true }
+const PLACES = ['overview', 'notify']
+const DEFAULTS = { assigned: true, comments: true, mentions: true, status: true, others: true }
 const state = { projects: [], sites: [], options: {}, open: new Set(), loaded: false, editing: null, chosen: [], filter: '', boards: {}, mentions: {}, error: '', hidden: [], showError: '' }
 
 function h(tag, props = {}, ...children) {
@@ -86,7 +91,19 @@ function setOverride(p, id, value) {
   render()
 }
 
+function place(p, id) {
+  const on = p.overrides[id] !== false
+  return h(
+    'div',
+    { class: `ovr${on ? '' : ' set'}` },
+    h('span', { class: 'lbl' }, T.labels[id]),
+    h('span', { class: 'cell' }),
+    h('span', { class: 'val' }, h('input', { type: 'checkbox', class: 'sw', role: 'switch', checked: on, 'aria-label': T.labels[id], onchange: (e) => setOverride(p, id, e.target.checked ? null : false) }), h('small', {}, on ? T.place : T.placeOff)),
+  )
+}
+
 function row(p, id) {
+  if (PLACES.includes(id)) return place(p, id)
   const set = id in p.overrides
   const on = set ? p.overrides[id] : general(id)
   return h(

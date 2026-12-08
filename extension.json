@@ -1,8 +1,8 @@
 {
   "id": "monday",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "api": 1,
-  "squadron": ">=0.75.0",
+  "squadron": ">=0.84.0",
   "name": { "en": "monday.com", "fr": "monday.com" },
   "description": {
     "en": "The items of your monday.com boards next to your agents, and your monday notifications: read an item, send it to an agent or turn it into an instruction",
@@ -97,14 +97,6 @@
         { "id": "mentions", "label": { "en": "Mentions", "fr": "Mentions" }, "hint": { "en": "Someone mentions you in an update", "fr": "Quelqu’un vous mentionne dans une update" }, "kind": "toggle", "default": true },
         { "id": "status", "label": { "en": "Status changes", "fr": "Changements de statut" }, "kind": "toggle", "default": true },
         { "id": "others", "label": { "en": "Other notifications", "fr": "Autres notifications" }, "hint": { "en": "Everything else in your monday inbox", "fr": "Tout le reste de votre boîte monday" }, "kind": "toggle", "default": true },
-        {
-          "id": "overview",
-          "label": { "en": "Show in the Overview", "fr": "Afficher dans la vue d’ensemble" },
-          "hint": { "en": "A row at the top of the Overview, and a count on its tab and on the project’s tab", "fr": "Une ligne en haut de la vue d’ensemble, et un compteur sur son onglet et sur celui du projet" },
-          "kind": "toggle",
-          "default": true
-        },
-        { "id": "notify", "label": { "en": "System notification", "fr": "Notification système" }, "hint": { "en": "For mentions and assignments", "fr": "Pour les mentions et les assignations" }, "kind": "toggle", "default": true },
         {
           "id": "goal",
           "label": { "en": "Done when by Haiku", "fr": "Critère de fin par Haiku" },

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 · 2026-12-08
+
+- Where monday shows (Overview, tabs, buttons, system notifications) is now chosen in Settings › Extensions › monday.com › Where it shows: the extension's own Show in the Overview and System notification options are gone, and an earlier "off" there is not carried over
+- A linked project can still keep its notifications out of the Overview or the system notifications
+- The monday button of a project counts the unread notifications of its boards
+- Needs Squadron 0.84.0
+
 ## 0.1.2 · 2026-12-08
 
 - The monday page and the For you tab receive your notifications: monday refused the date Squadron asked them from
