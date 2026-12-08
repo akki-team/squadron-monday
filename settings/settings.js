@@ -212,11 +212,12 @@ function hiddenRow(folder) {
 
 function render() {
   if (!state.loaded) return
+  const hiddenLinked = state.hidden.filter((f) => state.projects.some((p) => p.folder === f && p.sources.length))
   document.getElementById('app').replaceChildren(
     ...[
       h('div', { class: 'box' }, state.projects.length ? [...state.projects].sort((a, b) => (a.sources.length > 0) - (b.sources.length > 0)).map(project) : h('p', { class: 'empty' }, T.noProject)),
       h('p', { class: 'hint' }, T.projectsHint),
-      state.hidden.length > 0 && [h('h4', {}, T.hiddenIn), h('div', { class: 'box' }, state.hidden.map(hiddenRow)), state.showError && h('p', { class: 'bad' }, state.showError), h('p', { class: 'hint' }, T.hiddenHint)],
+      hiddenLinked.length > 0 && [h('h4', {}, T.hiddenIn), h('div', { class: 'box' }, hiddenLinked.map(hiddenRow)), state.showError && h('p', { class: 'bad' }, state.showError), h('p', { class: 'hint' }, T.hiddenHint)],
       h('h4', {}, T.sites),
       h(
         'div',

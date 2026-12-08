@@ -30,7 +30,6 @@ const T = fr
       noMatch: 'Aucun élément ne correspond.',
       refresh: 'Recharger',
       settings: 'Choisir les tableaux monday',
-      hide: 'Masquer monday pour ce projet',
       back: 'Retour',
       list: 'Liste',
       board: 'Kanban',
@@ -144,7 +143,6 @@ const T = fr
       noMatch: 'No item matches.',
       refresh: 'Reload',
       settings: 'Choose the monday boards',
-      hide: 'Hide monday for this project',
       back: 'Back',
       list: 'List',
       board: 'Kanban',
@@ -581,7 +579,6 @@ squadron.on((msg) => {
     case 'resumed':
     case 'read':
     case 'sent':
-    case 'hidden':
     case 'filters':
     case 'place':
     case 'rail':
@@ -744,7 +741,7 @@ function welcome() {
     h(
       'div',
       { class: 'body' },
-      h('div', { class: 'calm' }, h('span', { class: 'mark done' }, logo()), h('p', { class: 'big' }, T.notLinked(name)), h('p', { class: 'sub' }, T.notLinkedHint), h('button', { class: 'primary go', onclick: openSetup }, T.settings), h('button', { class: 'see quiet', onclick: () => send('hide') }, T.hide)),
+      h('div', { class: 'calm' }, h('span', { class: 'mark done' }, logo()), h('p', { class: 'big' }, T.notLinked(name)), h('p', { class: 'sub' }, T.notLinkedHint), h('button', { class: 'primary go', onclick: openSetup }, T.settings)),
     ),
   ]
 }
@@ -1374,7 +1371,6 @@ function setupView() {
     h(
       'div',
       { class: 'foot' },
-      h('button', { class: 'hide', onclick: () => send('hide') }, T.hide),
       h('button', { onclick: () => ((state.view = state.sources.length ? 'boards' : 'welcome'), render()) }, T.cancel),
       h('button', { class: 'primary', disabled: !state.chosen.length, onclick: () => send('sources', { sources: state.chosen }) }, T.save),
     ),

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 · 2026-12-08
+
+- The monday button shows only in the projects linked to monday boards, new projects included, with nothing to hide by hand
+- The Hide monday buttons left the panel: remove a project's last board to take its button away
+
 ## 0.2.0 · 2026-12-08
 
 - Where monday shows (Overview, tabs, buttons, system notifications) is now chosen in Settings › Extensions › monday.com › Where it shows: the extension's own Show in the Overview and System notification options are gone, and an earlier "off" there is not carried over

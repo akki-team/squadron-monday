@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 0.3.0 · 2026-12-08
+
+- Le bouton monday n’apparaît que dans les projets liés à des tableaux monday, nouveaux projets compris, sans rien masquer à la main
+- Les boutons Masquer monday quittent le panneau : retirez le dernier tableau d’un projet pour enlever son bouton
+
 ## 0.2.0 · 2026-12-08
 
 - Où monday s’affiche (vue d’ensemble, onglets, boutons, notifications système) se choisit dans Réglages › Extensions › monday.com › Où elle s’affiche : les options Afficher dans la vue d’ensemble et Notification système disparaissent, et un « désactivé » choisi avant n’est pas repris
